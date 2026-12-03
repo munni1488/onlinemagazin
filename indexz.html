@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAYAN — Bezak do'koni (sinov versiyasi)</title>
+<meta name="description" content="ZAYAN Event & Decor — to'y va tadbirlar uchun fotozona, arka va bezak paketlari. Onlayn buyurtma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f3b2e; --green-2:#14503e; --gold:#c9a45c; --gold-2:#e2c78f;
+    --ivory:#faf6ee; --ink:#1b1b1b; --muted:#6b6b6b; --line:#e8e0cf;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:none;background:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:var(--green);color:var(--ivory);border-bottom:1px solid rgba(201,164,92,.35)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700}
+  .logo-text b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:4px;color:var(--gold-2);line-height:1}
+  .logo-text small{font-size:9px;letter-spacing:3px;opacity:.75}
+  .nav-links{display:flex;gap:26px;font-size:14px}
+  .nav-links a{opacity:.85}.nav-links a:hover{opacity:1;color:var(--gold-2)}
+  .cart-btn{position:relative;display:flex;align-items:center;gap:8px;color:var(--ivory);border:1px solid var(--gold);padding:8px 14px;border-radius:999px;font-size:14px}
+  .cart-btn:hover{background:rgba(201,164,92,.15)}
+  .badge{background:var(--gold);color:var(--green);font-weight:600;font-size:12px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-2) 100%);color:var(--ivory);padding:72px 0 80px;text-align:center}
+  .hero .eyebrow{color:var(--gold-2);letter-spacing:4px;font-size:12px;text-transform:uppercase}
+  .hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,6vw,64px);font-weight:600;line-height:1.1;margin:14px 0 16px}
+  .hero p{max-width:560px;margin:0 auto 28px;opacity:.85}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
+  .btn-gold{background:var(--gold);color:var(--green)}.btn-gold:hover{background:var(--gold-2)}
+  .btn-ghost{border:1px solid var(--gold);color:var(--gold-2);margin-left:10px}
+  .stats{display:flex;justify-content:center;gap:48px;margin-top:44px;flex-wrap:wrap}
+  .stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold-2)}
+  .stats span{font-size:13px;opacity:.75}
+
+  /* Section */
+  section{padding:64px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .sec-head h2{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:600;color:var(--green)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:#fff}
+  .chip.active{background:var(--green);color:var(--ivory);border-color:var(--green)}
+  .search{padding:9px 16px;border:1px solid var(--line);border-radius:999px;min-width:220px;font:inherit;background:#fff}
+
+  /* Products */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,59,46,.10)}
+  .thumb{height:200px;position:relative;display:grid;place-items:center;overflow:hidden}
+  .thumb svg{width:70%;height:80%}
+  .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--green);font-size:11px;font-weight:600;letter-spacing:1px;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+  .card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-body h3{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--green);line-height:1}
+  .card-body p{font-size:14px;color:var(--muted);flex:1}
+  .swatches{display:flex;gap:6px}
+  .sw{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+  .sw.on{box-shadow:0 0 0 2px var(--gold)}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .price{font-weight:600;font-size:18px;color:var(--green)}
+  .price small{font-weight:400;font-size:12px;color:var(--muted)}
+  .add{background:var(--green);color:var(--ivory);padding:9px 16px;border-radius:999px;font-size:14px}
+  .add:hover{background:var(--green-2)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+
+  /* Packages */
+  .packages{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .pk{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--ivory)}
+  .pk.featured{background:var(--green);color:var(--ivory);border-color:var(--gold)}
+  .pk h3{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:2px}
+  .pk .from{font-size:30px;font-weight:600;margin:10px 0 16px}
+  .pk.featured .from,.pk.featured h3{color:var(--gold-2)}
+  .pk ul{list-style:none;font-size:14px;display:grid;gap:8px;margin-bottom:22px}
+  .pk li::before{content:"✦ ";color:var(--gold)}
+
+  /* Info */
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .info div{padding:22px;border-left:2px solid var(--gold)}
+  .info h4{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--green);margin-bottom:6px}
+  .info p{font-size:14px;color:var(--muted)}
+
+  footer{background:var(--green);color:var(--ivory);padding:40px 0;font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--gold-2)}
+
+  /* Cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--ivory);z-index:50;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dr-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+  .dr-head h3{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--green)}
+  .x{font-size:26px;color:var(--muted)}
+  .dr-body{flex:1;overflow:auto;padding:16px 20px}
+  .line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+  .line .dot{width:46px;height:46px;border-radius:10px;flex-shrink:0}
+  .line .meta{flex:1;font-size:14px}
+  .line .meta b{display:block;font-size:15px}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#fff}
+  .dr-foot{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:600;color:var(--green)}
+  .dr-foot input,.dr-foot select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .note{font-size:12px;color:var(--muted)}
+  .btn-full{width:100%;text-align:center}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:var(--ivory);padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;z-index:60;border:1px solid var(--gold)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .demo-bar{background:var(--gold);color:var(--green);text-align:center;font-size:12px;padding:6px;font-weight:600}
+
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .btn-ghost{margin:10px 0 0}
+    .stats{gap:28px}
+    .search{min-width:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Sinov (demo) versiyasi — narxlar va ma'lumotlar tekshirilmoqda</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">Z</span>
+      <span class="logo-text"><b>ZAYAN</b><small>EVENT &amp; DECOR</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#katalog">Katalog</a>
+      <a href="#paketlar">Paketlar</a>
+      <a href="#malumot">Ma'lumot</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Savatcha">
+      🛒 Savatcha <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">To'y va tadbirlar bezagi</div>
+    <h1>Orzuingizdagi kunni<br>biz bezaymiz</h1>
+    <p>Fotozonalar, kirish arkalari va to'liq bezak paketlari. Modelni tanlang, savatchaga qo'shing — buyurtma bir zumda bizga yetib keladi.</p>
+    <a href="#katalog" class="btn btn-gold">Katalogni ko'rish</a>
+    <a href="#paketlar" class="btn btn-ghost">Paketlar</a>
+    <div class="stats">
+      <div><b>2020</b><span>yildan beri</span></div>
+      <div><b>1200+</b><span>mamnun mijoz</span></div>
+      <div><b>20%</b><span>oldindan to'lov bilan sana band</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="katalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Katalog</h2>
+      <input class="search" id="search" type="search" placeholder="Model nomi bo'yicha qidirish…">
+    </div>
+    <div class="filters" id="filters" style="margin-bottom:24px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="packages" id="paketlar">
+  <div class="wrap">
+    <div class="sec-head"><h2>Bezak paketlari</h2></div>
+    <div class="pk-grid" id="pkGrid"></div>
+  </div>
+</section>
+
+<section id="malumot">
+  <div class="wrap info">
+    <div><h4>Sanani band qilish</h4><p>Loyiha narxining 20% oldindan to'lov qilinsa, sana siz uchun band qilinadi.</p></div>
+    <div><h4>Juma kungi to'ylar</h4><p>Juma kuni bo'ladigan to'ylar uchun 10% chegirma.</p></div>
+    <div><h4>Viloyatlarga</h4><p>Toshkentdan tashqaridagi manzillar uchun qo'shimcha yo'l haqi hisoblanadi.</p></div>
+    <div><h4>Individual loyiha</h4><p>O'zingizga xos bezak — narxi kelishuv asosida.</p></div>
+  </div>
+</section>
+
+<footer id="aloqa">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="margin-bottom:10px"><span class="logo-mark">Z</span><span class="logo-text"><b>ZAYAN</b><small>EVENT &amp; DECOR</small></span></div>
+      © <span id="year"></span> ZAYAN wedding
+    </div>
+    <div>
+      📞 <a href="tel:+998996666698">+998 99 666 66 98</a><br>
+      ✈️ Telegram: <a href="https://t.me/zayan_admin" target="_blank" rel="noopener">@zayan_admin</a><br>
+      📷 Instagram: <a href="https://instagram.com/zayan_wedding" target="_blank" rel="noopener">@zayan_wedding</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Savatcha -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Savatcha">
+  <div class="dr-head">
+    <h3>Savatcha</h3>
+    <button class="x" id="closeCart" aria-label="Yopish">×</button>
+  </div>
+  <div class="dr-body" id="cartBody"></div>
+  <div class="dr-foot">
+    <div class="total"><span>Jami (dan):</span><span id="cartTotal">$0</span></div>
+    <input id="cName" placeholder="Ismingiz">
+    <input id="cPhone" type="tel" placeholder="Telefon raqamingiz">
+    <input id="cDate" type="date" aria-label="Tadbir sanasi">
+    <select id="cPlace">
+      <option value="Toshkent">Toshkent</option>
+      <option value="Toshkent viloyati">Toshkent viloyati</option>
+      <option value="Boshqa viloyat">Boshqa viloyat</option>
+    </select>
+    <button class="btn btn-gold btn-full" id="checkout">Telegram orqali buyurtma berish</button>
+    <p class="note">Buyurtma matni Telegram'da @zayan_admin ga tayyor holda ochiladi — faqat "Yuborish"ni bosasiz.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   MAHSULOTLAR — narx, nom, rangni shu yerdan o'zgartiring.
+   price: "dan" narx (USD). Demo narxlar * bilan belgilangan.
+   ============================================================ */
+const PRODUCTS = [
+  { id:"emil", name:"EMIL", cat:"Fotozona", price:150, demo:true,
+    desc:"Kichik joylar uchun fotozona. Eni 3 m dan, balandligi 2,5–3 m.",
+    colors:[["Deep burgundy","#6d1f2b"],["Persik","#f2b69a"],["Fistashka","#b7c99a"],["Golden sand","#c9ab7f"]] },
+  { id:"pari", name:"PARI", cat:"Fotozona", price:150,
+    desc:"Nafis fotozona — kelin uyi va fotiha kunlari uchun.",
+    colors:[["Oq","#f3efe6"],["Oltin","#c9a45c"]] },
+  { id:"luna", name:"Luna", cat:"Fotozona", price:180, demo:true,
+    desc:"Yopiq zal uchun fotozona modeli.",
+    colors:[["Oq","#f3efe6"],["Pudra","#e8c7c3"]] },
+  { id:"visola", name:"Visola", cat:"Fotozona", price:200, demo:true,
+    desc:"Gullar bilan boyitilgan fotozona.",
+    colors:[["Oq","#f3efe6"],["Bordo","#6d1f2b"]] },
+  { id:"omina", name:"Omina", cat:"Fotozona", price:220, demo:true,
+    desc:"Zamonaviy uslubdagi fotozona modeli.",
+    colors:[["Oq","#f3efe6"],["Fistashka","#b7c99a"]] },
+  { id:"creator", name:"CREATOR 4×6", cat:"Arka", price:200,
+    desc:"Tashqi kirish arkasi, o'lchami 4×6 m.",
+    colors:[["Oq","#f3efe6"],["Fistashka","#b7c99a"]] },
+];
+
+const PACKAGES = [
+  { id:"standart", name:"STANDART", price:150,
+    items:["Tayyor modellar asosida bezak","Montaj va demontaj","Fotozona yoki arka tanlovi"] },
+  { id:"premium", name:"PREMIUM", price:600, featured:true,
+    items:["Kengaytirilgan bezak","Jonli gullar bilan ishlov","Shaxsiy dizayner maslahati"] },
+  { id:"individual", name:"INDIVIDUAL", price:5000,
+    items:["To'liq o'ziga xos konsepsiya","Noyob materiallar","Loyiha bo'yicha alohida jamoa"] },
+];
+
+const TELEGRAM = "zayan_admin";
+const STORE_KEY = "zayan_cart_v1";
+
+/* ---------- Yordamchi ---------- */
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("en-US");
+function loadCart(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }catch(e){ return []; } }
+function saveCart(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(cart)); }catch(e){} }
+let cart = loadCart();
+let activeCat = "Barchasi";
+const chosenColor = {};
+
+function art(color){
+  // Oddiy SVG rasm (haqiqiy rasm qo'yguncha)
+  return `<svg viewBox="0 0 200 160" aria-hidden="true">
+    <path d="M30 150 V70 a70 70 0 0 1 140 0 V150" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="40" cy="70" r="16" fill="${color}" opacity=".85"/>
+    <circle cx="160" cy="70" r="16" fill="${color}" opacity=".85"/>
+    <circle cx="100" cy="12" r="13" fill="#c9a45c"/>
+    <circle cx="70" cy="22" r="9" fill="${color}"/><circle cx="130" cy="22" r="9" fill="${color}"/>
+  </svg>`;
+}
+
+/* ---------- Katalog ---------- */
+function renderFilters(){
+  const cats = ["Barchasi", ...new Set(PRODUCTS.map(p=>p.cat))];
+  $("#filters").innerHTML = cats.map(c=>`<button class="chip ${c===activeCat?"active":""}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  const q = $("#search").value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (activeCat==="Barchasi"||p.cat===activeCat) && p.name.toLowerCase().includes(q));
+  if(!list.length){ $("#grid").innerHTML = `<div class="empty">Hech narsa topilmadi</div>`; return; }
+  $("#grid").innerHTML = list.map(p=>{
+    const ci = chosenColor[p.id] ?? 0;
+    const [cName,cHex] = p.colors[ci];
+    return `<article class="card">
+      <div class="thumb" style="background:linear-gradient(160deg,#fff, ${cHex}33)">
+        <span class="tag">${p.cat}</span>${art(cHex)}
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="swatches">${p.colors.map((c,i)=>`<span class="sw ${i===ci?"on":""}" title="${c[0]}" style="background:${c[1]}" data-id="${p.id}" data-i="${i}"></span>`).join("")}</div>
+        <small style="color:var(--muted)">Rang: ${cName}</small>
+        <div class="card-foot">
+          <div class="price">${money(p.price)}${p.demo?"*":""} <small>dan</small></div>
+          <button class="add" data-add="${p.id}">Savatchaga</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+function renderPackages(){
+  $("#pkGrid").innerHTML = PACKAGES.map(k=>`<div class="pk ${k.featured?"featured":""}">
+    <h3>${k.name}</h3><div class="from">${money(k.price)} <small style="font-size:14px;font-weight:400">dan</small></div>
+    <ul>${k.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <button class="btn ${k.featured?"btn-gold":"add"} btn-full" data-pkg="${k.id}">Tanlash</button>
+  </div>`).join("");
+}
+
+/* ---------- Savatcha ---------- */
+function addToCart(key, name, price, color, hex){
+  const ex = cart.find(i=>i.key===key);
+  if(ex) ex.qty++; else cart.push({key,name,price,color,hex,qty:1});
+  saveCart(); renderCart(); toast(`${name} savatchaga qo'shildi`);
+}
+function renderCart(){
+  $("#cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+  $("#cartTotal").textContent = money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  $("#cartBody").innerHTML = cart.length ? cart.map((i,idx)=>`<div class="line">
+      <span class="dot" style="background:${i.hex}"></span>
+      <div class="meta"><b>${i.name}</b>${i.color?i.color+" · ":""}${money(i.price)} dan</div>
+      <div class="qty"><button data-q="${idx}" data-d="-1">−</button>${i.qty}<button data-q="${idx}" data-d="1">+</button></div>
+    </div>`).join("") : `<p class="empty">Savatcha hozircha bo'sh</p>`;
+}
+function openCart(v){ $("#drawer").classList.toggle("open",v); $("#overlay").classList.toggle("open",v); }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),1800); }
+
+function checkout(){
+  if(!cart.length){ toast("Avval model tanlang"); return; }
+  const name=$("#cName").value.trim(), phone=$("#cPhone").value.trim();
+  if(!name||!phone){ toast("Ism va telefonni kiriting"); return; }
+  const lines = cart.map(i=>`• ${i.name}${i.color?" ("+i.color+")":""} × ${i.qty} — ${money(i.price*i.qty)} dan`).join("\n");
+  const msg = `Assalomu alaykum! Saytdan buyurtma:\n\n${lines}\n\nJami: ${$("#cartTotal").textContent} dan\nIsm: ${name}\nTel: ${phone}\nSana: ${$("#cDate").value||"—"}\nManzil: ${$("#cPlace").value}`;
+  window.open(`https://t.me/${TELEGRAM}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+/* ---------- Hodisalar ---------- */
+document.addEventListener("click", e=>{
+  const t = e.target;
+  if(t.dataset.cat){ activeCat=t.dataset.cat; renderFilters(); renderGrid(); }
+  if(t.dataset.id){ chosenColor[t.dataset.id]=+t.dataset.i; renderGrid(); }
+  if(t.dataset.add){
+    const p = PRODUCTS.find(x=>x.id===t.dataset.add), [c,h]=p.colors[chosenColor[p.id]??0];
+    addToCart(p.id+"-"+c, p.name, p.price, c, h);
+  }
+  if(t.dataset.pkg){
+    const k = PACKAGES.find(x=>x.id===t.dataset.pkg);
+    addToCart("pkg-"+k.id, k.name+" paketi", k.price, "", "#0f3b2e");
+  }
+  if(t.dataset.q){
+    const i=+t.dataset.q; cart[i].qty+=+t.dataset.d;
+    if(cart[i].qty<=0) cart.splice(i,1);
+    saveCart(); renderCart();
+  }
+});
+$("#search").addEventListener("input", renderGrid);
+$("#openCart").onclick = ()=>openCart(true);
+$("#closeCart").onclick = $("#overlay").onclick = ()=>openCart(false);
+$("#checkout").onclick = checkout;
+$("#year").textContent = new Date().getFullYear();
+
+renderFilters(); renderGrid(); renderPackages(); renderCart();
+</script>
+</body>
+</html>
